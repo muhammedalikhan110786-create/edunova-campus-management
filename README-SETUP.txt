@@ -1,24 +1,21 @@
-EduNova - Cloudflare Pages route/link fix
+EduNova - Cloudflare Pages redirect-loop fix
 
-IMPORTANT: Upload the FILES INSIDE this folder to the ROOT of the GitHub repository. Do not upload the containing folder itself.
+WHAT WAS WRONG
+Cloudflare Pages automatically serves app.html at /app and redirects /app.html to /app.
+The old _redirects file rewrote /app back to /app.html, so the two rules bounced
+forever ("too many redirects"). The same happened with /parent-portal.
 
-Files to place directly in repository root:
-- index.html
-- app.html
-- parent-portal.html
-- _redirects
+WHAT CHANGED
+- _redirects no longer rewrites /app or /parents to .html files.
+  Only one rule remains: /parents -> /parent-portal (a plain redirect, no loop).
+- All links now use clean URLs: /app and /parent-portal.
+- Parent portal "back to setup" link now points to /#setup.
 
-Cloudflare Pages must publish the same directory that contains these files. If your Pages project uses a build output directory, put these files in that published output directory instead. The _redirects file must be present at the top level of the published output directory.
+DEPLOY
+Put the FILES inside this folder in the ROOT of the GitHub repo (not the folder itself):
+index.html, app.html, parent-portal.html, _redirects
+Wait for the newest Cloudflare Pages deployment to show Success, then test:
+/, /app, /app.html, /parent-portal, /parents
 
-Navigation links now use direct absolute file paths (/app.html and /parent-portal.html), so the demo buttons do not depend on pretty-URL rewrites. The _redirects file additionally maps /app and /parents, including trailing-slash forms.
-
-After committing, open Cloudflare Pages > your project > Deployments and wait for the newest deployment to show Success. Then test these URLs:
-- https://edunova-campus.pages.dev/
-- https://edunova-campus.pages.dev/app.html
-- https://edunova-campus.pages.dev/parent-portal.html
-- https://edunova-campus.pages.dev/app
-- https://edunova-campus.pages.dev/parents
-
-If /app.html returns 404, the issue is not the redirect rule: app.html was not included in the deployed output directory or the latest deployment did not publish. Check the deployment's uploaded files/build output settings.
-
-Demo limitations: browser-local demo only; not secure production SaaS. Do not enter real or sensitive student records. Parent page is sample data, and WhatsApp links are manual contact links.
+Demo limitations: browser-local demo only; not secure production SaaS.
+Do not enter real or sensitive student records.
