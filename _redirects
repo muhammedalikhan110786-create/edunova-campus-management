@@ -1,2 +1,4 @@
 /app /app.html 200
+/app/ /app.html 200
 /parents /parent-portal.html 200
+/parents/ /parent-portal.html 200
