@@ -1,168 +1,73 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>EduNova – Campus Management</title>
-<meta name="claude:search" content="EduNova is a campus management dashboard for schools, colleges and universities. Staff manage students, teachers, daily attendance, fee invoices, exam results with grades and ranks, timetables and notices. Switch between school, college and university modes. Clean blue-teal look with light and dark themes. Similar to a school ERP or student information system.">
+<html lang="en"><head><meta charset="utf-8">
+<title>EduNova – School, College and University Management Software</title>
+<meta name="description" content="EduNova runs admissions, attendance, fees, results, library and payroll from one dashboard. Try the live demo.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎓%3C/text%3E%3C/svg%3E">
 <style>
-:root{--bg:#eef3f6;--card:#fff;--tx:#12263a;--mut:#5d7183;--ac:#0f7c86;--ac2:#c99a2e;--bd:#d6e0e7;--bad:#b4401b;--ok:#17795a;--side:#12263a;--sidetx:#cfe0ea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a24;--card:#16283a;--tx:#e6eef4;--mut:#93a8b8;--ac:#35b6c0;--ac2:#e0b84a;--bd:#274056;--bad:#f08a5f;--ok:#4cc9a0;--side:#0a131b;--sidetx:#b9cfdc;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e1a24;--card:#16283a;--tx:#e6eef4;--mut:#93a8b8;--ac:#35b6c0;--ac2:#e0b84a;--bd:#274056;--bad:#f08a5f;--ok:#4cc9a0;--side:#0a131b;--sidetx:#b9cfdc;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-h1,h2,h3{font-family:Georgia,"Times New Roman",serif;margin:0;font-weight:700}
-.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
-aside{background:var(--side);color:var(--sidetx);padding:20px 12px;display:flex;flex-direction:column;gap:4px}
-.brand{font:700 21px Georgia,serif;color:#fff;padding:4px 10px 16px}.brand small{display:block;font:12px -apple-system,sans-serif;color:var(--ac2);margin-top:2px}
-aside button{all:unset;cursor:pointer;padding:10px 12px;border-radius:8px;font-size:14px}
-aside button:hover{background:rgba(255,255,255,.07)}aside button.on{background:var(--ac);color:#fff}
-aside button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac2);outline-offset:2px}
-main{padding:24px 28px;min-width:0}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.top h2{font-size:26px}.top p{margin:2px 0 0;color:var(--mut)}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-bottom:16px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px}
-.stat b{display:block;font:700 28px Georgia,serif}.stat span{color:var(--mut);font-size:13px}
-.stat.hl{border-top:3px solid var(--ac2)}
-.row2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.bar{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13px}.bar i{display:block;height:10px;border-radius:5px;background:var(--ac);min-width:2px}.bar em{font-style:normal;width:70px;color:var(--mut)}
-.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
-th{text-align:left;color:var(--mut);font-weight:600;padding:8px;border-bottom:1px solid var(--bd);white-space:nowrap}td{padding:8px;border-bottom:1px solid var(--bd);white-space:nowrap}
-.btn{all:unset;cursor:pointer;background:var(--ac);color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600}
-.btn.g{background:transparent;color:var(--tx);border:1px solid var(--bd)}.btn.s{padding:4px 10px;font-size:12px}.btn.d{background:var(--bad)}
-input,select{font:inherit;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);max-width:100%}
-.form{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.tag{padding:2px 9px;border-radius:12px;font-size:12px;font-weight:600}.ok{background:rgba(23,121,90,.15);color:var(--ok)}.no{background:rgba(180,64,27,.15);color:var(--bad)}.wa{background:rgba(201,154,46,.2);color:var(--ac2)}
-.seg button{all:unset;cursor:pointer;padding:4px 11px;border:1px solid var(--bd);font-size:12px;font-weight:600}.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0}
-.seg button.p.on{background:var(--ok);color:#fff}.seg button.a.on{background:var(--bad);color:#fff}.seg button.l.on{background:var(--ac2);color:#fff}
-.note{border-left:3px solid var(--ac2);padding:8px 12px;margin-bottom:10px;background:var(--bg);border-radius:0 8px 8px 0}
-.empty{color:var(--mut);padding:18px;text-align:center}
-@media (max-width:800px){.app{grid-template-columns:1fr}aside{flex-direction:row;overflow-x:auto;padding:10px}.brand{display:none}aside button{white-space:nowrap}main{padding:16px}}
-:root{--sh:0 1px 2px rgba(18,38,58,.06),0 10px 28px rgba(18,38,58,.08)}
-aside{background:linear-gradient(180deg,#14324a,var(--side));position:sticky;top:0;height:100vh;overflow-y:auto}
-aside button{transition:background .25s,padding-left .25s,box-shadow .25s}
-aside button:hover{padding-left:17px}
-aside button.on{background:linear-gradient(90deg,var(--ac),#1aa3a0);box-shadow:0 6px 16px rgba(15,124,134,.45)}
-.brand::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ac2);margin-right:8px;box-shadow:0 0 14px var(--ac2)}
-.card{box-shadow:var(--sh);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
-.stat{position:relative;overflow:hidden}.stat:hover{transform:translateY(-4px)}
-.stat::after{position:absolute;right:12px;top:8px;font-size:26px}
-.v-dash .stat:nth-child(1)::after{content:"🎓"}.v-dash .stat:nth-child(2)::after{content:"👩‍🏫"}.v-dash .stat:nth-child(3)::after{content:"✅"}.v-dash .stat:nth-child(4)::after{content:"💳"}.v-dash .stat:nth-child(5)::after{content:"⏳"}
-.view.in{animation:rise .55s cubic-bezier(.2,.8,.2,1)}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.bar i{background:linear-gradient(90deg,var(--ac),var(--ac2));transform-origin:left;animation:grow 1s cubic-bezier(.2,.8,.2,1)}
-@keyframes grow{from{transform:scaleX(0)}}
-.btn{transition:transform .15s,box-shadow .25s,filter .2s}.btn:hover{filter:brightness(1.1);box-shadow:0 6px 16px rgba(15,124,134,.3)}.btn:active{transform:scale(.95)}
-tr{transition:background .2s}tr:hover td{background:rgba(15,124,134,.07)}
-.top{padding-bottom:14px;border-bottom:1px solid var(--bd)}.top h2{font-size:30px;letter-spacing:-.01em}
-.v-dash .top{background:linear-gradient(120deg,#12324a,#0f7c86);color:#fff;border:0;border-radius:14px;padding:24px 26px}.v-dash .top p{color:#cfe8ec}
-.rc h3{font-size:22px}
-.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:9px 18px;border-radius:24px;font-size:13px;font-weight:600;box-shadow:var(--sh);animation:pop .35s cubic-bezier(.2,.8,.2,1),out .4s 1.6s forwards;z-index:9}
-@keyframes pop{from{opacity:0;transform:translate(-50%,12px)}}
-@keyframes out{to{opacity:0}}
-@media (max-width:800px){aside{position:static;height:auto}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<div class="app"><aside id="nav"></aside><main id="main"></main></div>
-<script>
-var $=function(s){return document.querySelector(s)};
-var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-var TYPES={school:{u:'Class',us:['Class 6','Class 7','Class 8','Class 9','Class 10']},college:{u:'Year',us:['FSc Year 1','FSc Year 2','BS Year 1','BS Year 2']},university:{u:'Semester',us:['Semester 1','Semester 2','Semester 3','Semester 4','Semester 5','Semester 6']}};
-var SUBS=['Math','English','Science','Urdu','Computer'];
-var VIEWS=[['dash','🏠 Dashboard'],['stu','🎓 Students'],['stf','👩‍🏫 Teachers'],['att','✅ Attendance'],['fee','💳 Fees'],['res','📝 Results'],['rc','🏅 Report cards'],['adm','🧾 Admissions'],['lib','📚 Library'],['pay','💼 Payroll'],['tt','🗓️ Timetable'],['not','📢 Notices'],['set','⚙️ Settings']];
-var today=new Date().toISOString().slice(0,10),view='dash',q='',attDate=today,anim=true,S=load()||seed('school');fix();
-function load(){try{return JSON.parse(localStorage.getItem('edunova'))}catch(e){return null}}
-function save(){try{localStorage.setItem('edunova',JSON.stringify(S))}catch(e){}toast('Saved')}
-function toast(m){var o=document.querySelector('.toast');if(o)o.remove();var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2100)}
-function seed(t){
-  var us=TYPES[t].us,names=['Ayesha Khan','Ali Raza','Fatima Noor','Hamza Sheikh','Zainab Ahmed','Usman Tariq','Maryam Iqbal','Bilal Hussain','Hira Malik','Omar Farooq','Sana Yousaf','Daniyal Aslam'];
-  var s={type:t,name:'Horizon Campus',cur:'Rs',stu:[],stf:[],att:{},fee:[],marks:{},tt:{},not:[],id:100};
-  names.forEach(function(n,i){var id=i+1;s.stu.push({id:id,name:n,cls:us[i%us.length],phone:'0300-12345'+(10+i)});
-    s.fee.push({id:id,sid:id,amt:5000+(i%3)*1500,due:'2026-12-31',paid:i%3!==0});
-    s.marks[id]={};SUBS.forEach(function(sub,j){s.marks[id][sub]=48+((i*7+j*13)%50)})});
-  [['Mr. Nadeem','Math'],['Ms. Rabia','English'],['Dr. Imran','Science'],['Ms. Saira','Computer']].forEach(function(x,i){s.stf.push({id:50+i,name:x[0],sub:x[1],phone:'0321-98765'+i})});
-  s.not.push({t:'Mid-term exams start on 5 January',d:today},{t:'Fee due date is 31 December',d:today});
-  return s}
-function nav(){$('#nav').innerHTML='<div class="brand">EduNova<small>'+esc(S.name)+'</small></div>'+VIEWS.map(function(v){return '<button class="'+(v[0]==view?'on':'')+'" onclick="go(\''+v[0]+'\')">'+v[1]+'</button>'}).join('')}
-function go(v){view=v;q='';anim=true;render()}
-function head(t,sub,extra){return '<div class="top"><div><h2>'+t+'</h2><p>'+sub+'</p></div><div>'+(extra||'')+'</div></div>'}
-function money(n){return esc(S.cur)+' '+Number(n).toLocaleString()}
-function grade(p){return p>=90?'A+':p>=80?'A':p>=70?'B':p>=60?'C':p>=50?'D':'F'}
-function total(id){var m=S.marks[id]||{},t=0;SUBS.forEach(function(s){t+=Number(m[s])||0});return t}
-function nm(id){var s=S.stu.filter(function(x){return x.id==id})[0];return s?s.name:'Removed'}
-function render(){nav();var f={dash:vDash,stu:vStu,stf:vStf,att:vAtt,fee:vFee,res:vRes,rc:vRc,adm:vAdm,lib:vLib,pay:vPay,tt:vTt,not:vNot,set:vSet}[view],a=anim;anim=false;$('#main').innerHTML='<div class="view v-'+view+(a?' in':'')+'">'+f()+'</div>';if(a){countUp();window.scrollTo(0,0)}}
-function countUp(){document.querySelectorAll('.stat b').forEach(function(e){var m=e.textContent.match(/^(\D*?)([\d,]+)(\D*)$/);if(!m||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var to=Number(m[2].replace(/,/g,'')),pre=m[1],suf=m[3],t0=null;if(!to)return;requestAnimationFrame(function step(ts){t0=t0||ts;var k=Math.min(1,(ts-t0)/900);e.textContent=pre+Math.round(to*(1-Math.pow(1-k,3))).toLocaleString()+suf;if(k<1)requestAnimationFrame(step)})})}
-function vDash(){
-  var u=TYPES[S.type].u,paid=0,pend=0;S.fee.forEach(function(f){f.paid?paid+=f.amt:pend+=f.amt});
-  var a=S.att[today],pct='—';if(a){var k=Object.keys(a),p=k.filter(function(x){return a[x]=='P'}).length;pct=k.length?Math.round(p/k.length*100)+'%':'—'}
-  var us=TYPES[S.type].us,mx=1,cnt=us.map(function(c){var n=S.stu.filter(function(s){return s.cls==c}).length;mx=Math.max(mx,n);return n});
-  var top=S.stu.slice().sort(function(a,b){return total(b.id)-total(a.id)}).slice(0,3);
-  return head('Dashboard','Overview of '+esc(S.name)+' · '+S.type+' mode')+
-  '<div class="grid"><div class="card stat hl"><b>'+S.stu.length+'</b><span>Students</span></div><div class="card stat"><b>'+S.stf.length+'</b><span>Teachers</span></div><div class="card stat"><b>'+pct+'</b><span>Attendance today</span></div><div class="card stat"><b>'+money(paid)+'</b><span>Fees collected</span></div><div class="card stat"><b>'+money(pend)+'</b><span>Fees pending</span></div></div>'+
-  '<div class="row2"><div class="card"><h3>Students per '+u.toLowerCase()+'</h3>'+us.map(function(c,i){return '<div class="bar"><em>'+esc(c)+'</em><i style="width:'+Math.round(cnt[i]/mx*60)+'%"></i>'+cnt[i]+'</div>'}).join('')+'</div>'+
-  '<div class="card"><h3>Top performers</h3>'+top.map(function(s,i){return '<div class="bar"><em>#'+(i+1)+'</em>'+esc(s.name)+' <span class="tag wa">'+grade(total(s.id)/SUBS.length)+'</span></div>'}).join('')+'<h3 style="margin-top:16px">Latest notice</h3>'+(S.not[0]?'<div class="note">'+esc(S.not[0].t)+'</div>':'<div class="empty">No notices yet.</div>')+'</div></div>'}
-function vStu(){
-  var u=TYPES[S.type].u,us=TYPES[S.type].us,l=S.stu.filter(function(s){return s.name.toLowerCase().indexOf(q.toLowerCase())>-1});
-  return head('Students','Add, search and manage enrolments')+
-  '<div class="card"><div class="form"><input id="n" placeholder="Full name"><select id="c">'+us.map(function(c){return '<option>'+esc(c)+'</option>'}).join('')+'</select><input id="p" placeholder="Phone"><button class="btn" onclick="addStu()">Add student</button><input placeholder="Search by name" value="'+esc(q)+'" oninput="q=this.value;render();var i=document.querySelector(\'[placeholder^=Search]\');i.focus();i.setSelectionRange(q.length,q.length)"></div>'+
-  '<div class="tw"><table><tr><th>ID</th><th>Name</th><th>'+u+'</th><th>Phone</th><th></th></tr>'+(l.length?l.map(function(s){return '<tr><td>'+s.id+'</td><td>'+esc(s.name)+'</td><td>'+esc(s.cls)+'</td><td>'+esc(s.phone)+'</td><td><button class="btn d s" onclick="delStu('+s.id+')">Remove</button></td></tr>'}).join(''):'<tr><td colspan="5" class="empty">No students found. Add one above.</td></tr>')+'</table></div></div>'}
-function addStu(){var n=$('#n').value.trim();if(!n)return;var id=++S.id;S.stu.push({id:id,name:n,cls:$('#c').value,phone:$('#p').value||'—'});S.marks[id]={};save();render()}
-function delStu(id){S.stu=S.stu.filter(function(s){return s.id!=id});S.fee=S.fee.filter(function(f){return f.sid!=id});save();render()}
-function vStf(){return head('Teachers','Staff directory')+'<div class="card"><div class="form"><input id="n" placeholder="Name"><input id="s" placeholder="Subject"><input id="p" placeholder="Phone"><button class="btn" onclick="addStf()">Add teacher</button></div><div class="tw"><table><tr><th>Name</th><th>Subject</th><th>Phone</th><th></th></tr>'+S.stf.map(function(t){return '<tr><td>'+esc(t.name)+'</td><td>'+esc(t.sub)+'</td><td>'+esc(t.phone)+'</td><td><button class="btn d s" onclick="delStf('+t.id+')">Remove</button></td></tr>'}).join('')+'</table></div></div>'}
-function addStf(){var n=$('#n').value.trim();if(!n)return;S.stf.push({id:++S.id,name:n,sub:$('#s').value||'—',phone:$('#p').value||'—'});save();render()}
-function delStf(id){S.stf=S.stf.filter(function(t){return t.id!=id});save();render()}
-function vAtt(){
-  var a=S.att[attDate]||{};
-  return head('Attendance','Mark present, absent or late for each student','<input type="date" value="'+attDate+'" onchange="attDate=this.value;render()">')+
-  '<div class="card"><div class="tw"><table><tr><th>Student</th><th>Status</th></tr>'+S.stu.map(function(s){var v=a[s.id];return '<tr><td>'+esc(s.name)+' <small style="color:var(--mut)">'+esc(s.cls)+'</small></td><td><span class="seg"><button class="p '+(v=='P'?'on':'')+'" onclick="mark('+s.id+',\'P\')">Present</button><button class="a '+(v=='A'?'on':'')+'" onclick="mark('+s.id+',\'A\')">Absent</button><button class="l '+(v=='L'?'on':'')+'" onclick="mark('+s.id+',\'L\')">Late</button></span></td></tr>'}).join('')+'</table></div></div>'}
-function mark(id,v){(S.att[attDate]=S.att[attDate]||{})[id]=v;save();render()}
-function vFee(){
-  var due=0,col=0;S.fee.forEach(function(f){f.paid?col+=f.amt:due+=f.amt});
-  return head('Fees','Invoices and payment status')+'<div class="grid"><div class="card stat hl"><b>'+money(col)+'</b><span>Collected</span></div><div class="card stat"><b>'+money(due)+'</b><span>Outstanding</span></div></div>'+
-  '<div class="card"><div class="form"><select id="s">'+S.stu.map(function(s){return '<option value="'+s.id+'">'+esc(s.name)+'</option>'}).join('')+'</select><input id="a" type="number" placeholder="Amount"><input id="d" type="date" value="'+today+'"><button class="btn" onclick="addFee()">Create invoice</button></div>'+
-  '<div class="tw"><table><tr><th>Student</th><th>Amount</th><th>Due</th><th>Status</th><th></th></tr>'+(S.fee.length?S.fee.map(function(f){return '<tr><td>'+esc(nm(f.sid))+'</td><td>'+money(f.amt)+'</td><td>'+esc(f.due)+'</td><td><span class="tag '+(f.paid?'ok':'no')+'">'+(f.paid?'Paid':'Unpaid')+'</span></td><td><button class="btn g s" onclick="togFee('+f.id+')">'+(f.paid?'Mark unpaid':'Mark paid')+'</button></td></tr>'}).join(''):'<tr><td colspan="5" class="empty">No invoices yet.</td></tr>')+'</table></div></div>'}
-function addFee(){var a=Number($('#a').value);if(!a||!$('#s').value)return;S.fee.push({id:++S.id,sid:Number($('#s').value),amt:a,due:$('#d').value,paid:false});save();render()}
-function togFee(id){S.fee.forEach(function(f){if(f.id==id)f.paid=!f.paid});save();render()}
-function vRes(){
-  var rows=S.stu.slice().sort(function(a,b){return total(b.id)-total(a.id)});
-  return head('Results','Enter marks out of 100. Totals, grades and ranks update automatically.')+
-  '<div class="card"><div class="tw"><table><tr><th>Rank</th><th>Student</th>'+SUBS.map(function(s){return '<th>'+s+'</th>'}).join('')+'<th>Total</th><th>Grade</th></tr>'+rows.map(function(s,i){var t=total(s.id),g=grade(t/SUBS.length);return '<tr><td>'+(i+1)+'</td><td>'+esc(s.name)+'</td>'+SUBS.map(function(sub){return '<td><input type="number" min="0" max="100" style="width:64px" value="'+((S.marks[s.id]||{})[sub]||0)+'" onchange="setM('+s.id+',\''+sub+'\',this.value)"></td>'}).join('')+'<td><b>'+t+'</b></td><td><span class="tag '+(g=='F'?'no':'ok')+'">'+g+'</span></td></tr>'}).join('')+'</table></div></div>'}
-function setM(id,sub,v){v=Math.max(0,Math.min(100,Number(v)||0));(S.marks[id]=S.marks[id]||{})[sub]=v;save();render()}
-function vTt(){
-  var days=['Mon','Tue','Wed','Thu','Fri'],opts=function(v){return ['—'].concat(SUBS).map(function(s){return '<option'+(s==v?' selected':'')+'>'+s+'</option>'}).join('')};
-  return head('Timetable','Pick a subject for each period')+'<div class="card"><div class="tw"><table><tr><th>Period</th>'+days.map(function(d){return '<th>'+d+'</th>'}).join('')+'</tr>'+[1,2,3,4,5].map(function(p){return '<tr><td>Period '+p+'</td>'+days.map(function(d){return '<td><select onchange="setTt(\''+d+p+'\',this.value)">'+opts(S.tt[d+p])+'</select></td>'}).join('')+'</tr>'}).join('')+'</table></div></div>'}
-function setTt(k,v){S.tt[k]=v;save()}
-function vNot(){return head('Notices','Announcements for students and staff')+'<div class="card"><div class="form"><input id="t" style="flex:1;min-width:200px" placeholder="Write a notice"><button class="btn" onclick="addNot()">Publish notice</button></div>'+(S.not.length?S.not.map(function(n,i){return '<div class="note">'+esc(n.t)+' <small style="color:var(--mut)">'+esc(n.d)+'</small> <button class="btn g s" onclick="delNot('+i+')">Delete</button></div>'}).join(''):'<div class="empty">No notices yet. Publish your first one above.</div>')+'</div>'}
-function addNot(){var t=$('#t').value.trim();if(!t)return;S.not.unshift({t:t,d:today});save();render()}
-function delNot(i){S.not.splice(i,1);save();render()}
-function vSet(){
-  return head('Settings','Institution profile and mode')+'<div class="card"><div class="form"><input id="nm" value="'+esc(S.name)+'" placeholder="Institution name"><input id="cu" value="'+esc(S.cur)+'" style="width:80px" placeholder="Currency"><button class="btn" onclick="saveSet()">Save changes</button></div>'+
-  '<p>Institution type</p><div class="form"><button class="btn '+(S.type=='school'?'':'g')+'" onclick="setType(\'school\')">School</button><button class="btn '+(S.type=='college'?'':'g')+'" onclick="setType(\'college\')">College</button><button class="btn '+(S.type=='university'?'':'g')+'" onclick="setType(\'university\')">University</button></div>'+
-  '<p>Appearance</p><div class="form"><button class="btn g" onclick="theme(\'light\')">Light</button><button class="btn g" onclick="theme(\'dark\')">Dark</button><button class="btn d" onclick="reset()">Reset demo data</button></div></div>'}
-function saveSet(){S.name=$('#nm').value||S.name;S.cur=$('#cu').value||S.cur;save();render()}
-function setType(t){var us=TYPES[t].us;S.type=t;S.stu.forEach(function(s,i){s.cls=us[i%us.length]});save();render()}
-function theme(t){document.documentElement.setAttribute('data-theme',t)}
-function reset(){S=seed(S.type);fix();save();render()}
-function fix(){var us=TYPES[S.type].us;S.adm=S.adm||[{id:901,name:'Hassan Javed',cls:us[0],st:'Applied'},{id:902,name:'Noor Fatima',cls:us[1],st:'Interview'}];S.lib=S.lib||[{id:1,t:'Pakistan Studies',a:'K. K. Aziz',to:0},{id:2,t:'A Brief History of Time',a:'Stephen Hawking',to:1},{id:3,t:'Atomic Habits',a:'James Clear',to:0}];S.pay=S.pay||{}}
-function opt(s){return '<option value="'+s.id+'">'+esc(s.name)+'</option>'}
-var rcId=0;
-function vAdm(){var us=TYPES[S.type].us;return head('Admissions','Track applicants from enquiry to enrolment. Admitting a student creates the record and an admission invoice.')+'<div class="card"><div class="form"><input id="n" placeholder="Applicant name"><select id="c">'+us.map(function(c){return '<option>'+esc(c)+'</option>'}).join('')+'</select><button class="btn" onclick="addAdm()">Add applicant</button></div><div class="tw"><table><tr><th>Applicant</th><th>Applying for</th><th>Stage</th><th></th></tr>'+(S.adm.length?S.adm.map(function(a){var done=a.st=='Admitted'||a.st=='Rejected';return '<tr><td>'+esc(a.name)+'</td><td>'+esc(a.cls)+'</td><td><span class="tag '+(a.st=='Admitted'?'ok':a.st=='Rejected'?'no':'wa')+'">'+a.st+'</span></td><td>'+(done?'':'<button class="btn s" onclick="admit('+a.id+')">Admit</button> '+(a.st=='Applied'?'<button class="btn g s" onclick="stage('+a.id+')">Schedule interview</button> ':'')+'<button class="btn d s" onclick="rej('+a.id+')">Reject</button>')+'</td></tr>'}).join(''):'<tr><td colspan="4" class="empty">No applicants yet. Add the first one above.</td></tr>')+'</table></div></div>'}
-function addAdm(){var n=$('#n').value.trim();if(!n)return;S.adm.push({id:++S.id,name:n,cls:$('#c').value,st:'Applied'});save();render()}
-function stage(id){S.adm.forEach(function(a){if(a.id==id)a.st='Interview'});save();render()}
-function rej(id){S.adm.forEach(function(a){if(a.id==id)a.st='Rejected'});save();render()}
-function admit(id){var a=S.adm.filter(function(x){return x.id==id})[0];if(!a)return;var sid=++S.id;S.stu.push({id:sid,name:a.name,cls:a.cls,phone:'—'});S.marks[sid]={};S.fee.push({id:++S.id,sid:sid,amt:5000,due:today,paid:false});a.st='Admitted';save();render()}
-function vLib(){return head('Library','Catalogue, issue and return books')+'<div class="card"><div class="form"><input id="t" placeholder="Book title"><input id="a" placeholder="Author"><button class="btn" onclick="addBook()">Add book</button></div><div class="tw"><table><tr><th>Title</th><th>Author</th><th>Status</th><th></th></tr>'+S.lib.map(function(b){return '<tr><td>'+esc(b.t)+'</td><td>'+esc(b.a)+'</td><td>'+(b.to?'<span class="tag wa">Issued to '+esc(nm(b.to))+'</span>':'<span class="tag ok">Available</span>')+'</td><td>'+(b.to?'<button class="btn g s" onclick="ret('+b.id+')">Return</button>':'<select id="i'+b.id+'">'+S.stu.map(opt).join('')+'</select> <button class="btn s" onclick="issue('+b.id+')">Issue</button>')+'</td></tr>'}).join('')+'</table></div></div>'}
-function addBook(){var t=$('#t').value.trim();if(!t)return;S.lib.push({id:++S.id,t:t,a:$('#a').value||'—',to:0});save();render()}
-function issue(id){var v=Number($('#i'+id).value);S.lib.forEach(function(b){if(b.id==id)b.to=v});save();render()}
-function ret(id){S.lib.forEach(function(b){if(b.id==id)b.to=0});save();render()}
-function vPay(){var tot=0,paid=0;S.stf.forEach(function(t){var s=t.sal||60000;tot+=s;if(S.pay[t.id])paid+=s});return head('Payroll','Monthly salary status for teaching staff')+'<div class="grid"><div class="card stat hl"><b>'+money(paid)+'</b><span>Paid this month</span></div><div class="card stat"><b>'+money(tot-paid)+'</b><span>Still to pay</span></div></div><div class="card"><div class="tw"><table><tr><th>Teacher</th><th>Subject</th><th>Salary</th><th>Status</th><th></th></tr>'+S.stf.map(function(t){var p=S.pay[t.id];return '<tr><td>'+esc(t.name)+'</td><td>'+esc(t.sub)+'</td><td>'+money(t.sal||60000)+'</td><td><span class="tag '+(p?'ok':'no')+'">'+(p?'Paid':'Pending')+'</span></td><td><button class="btn g s" onclick="paySal('+t.id+')">'+(p?'Undo':'Pay salary')+'</button></td></tr>'}).join('')+'</table></div></div>'}
-function paySal(id){S.pay[id]=!S.pay[id];save();render()}
-function vRc(){var s=S.stu.filter(function(x){return x.id==rcId})[0]||S.stu[0];if(!s)return head('Report cards','Progress summary per student')+'<div class="empty">Add a student first.</div>';var t=total(s.id),p=Math.round(t/SUBS.length),ad=0,ap=0;for(var d in S.att){var v=S.att[d][s.id];if(v){ad++;if(v=='P')ap++}}var f=S.fee.filter(function(x){return x.sid==s.id}),clear=f.every(function(x){return x.paid});return head('Report cards','Full progress summary for one student','<select onchange="rcId=this.value;anim=true;render()">'+S.stu.map(function(x){return '<option value="'+x.id+'"'+(x.id==s.id?' selected':'')+'>'+esc(x.name)+'</option>'}).join('')+'</select>')+'<div class="card rc"><h3>'+esc(s.name)+'</h3><p style="color:var(--mut)">'+esc(s.cls)+' at '+esc(S.name)+'</p><div class="grid"><div class="card stat hl"><b>'+grade(p)+'</b><span>Overall grade</span></div><div class="card stat"><b>'+p+'%</b><span>Average marks</span></div><div class="card stat"><b>'+(ad?Math.round(ap/ad*100)+'%':'—')+'</b><span>Attendance</span></div><div class="card stat"><b>'+(clear?'Clear':'Due')+'</b><span>Fee status</span></div></div>'+SUBS.map(function(sub){var v=(S.marks[s.id]||{})[sub]||0;return '<div class="bar"><em>'+sub+'</em><i style="width:'+Math.round(v*.6)+'%"></i>'+v+' <span class="tag '+(v<50?'no':'ok')+'">'+grade(v)+'</span></div>'}).join('')+'</div>'}
-render();
-</script>
-</body>
-</html>
+:root{--bg:#f4f8fa;--card:#fff;--tx:#12263a;--mut:#5d7183;--ac:#0f7c86;--gold:#c99a2e;--bd:#d6e0e7;--navy:#12263a}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1a24;--card:#16283a;--tx:#e6eef4;--mut:#93a8b8;--ac:#35b6c0;--gold:#e0b84a;--bd:#274056;--navy:#0a131b}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-top:env(safe-area-inset-top,0px)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;margin:0;line-height:1.15}
+a{color:inherit}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+nav b{font:700 22px Georgia,serif}nav b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gold);margin-right:8px}
+nav div a{margin-left:20px;text-decoration:none;color:var(--mut);font-size:15px}
+.btn{display:inline-block;background:var(--ac);color:#fff!important;padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none;transition:transform .15s,box-shadow .25s}
+.btn:hover{box-shadow:0 8px 20px rgba(15,124,134,.35);transform:translateY(-2px)}.btn.g{background:transparent;color:var(--tx)!important;border:1px solid var(--bd)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:48px 0 64px}
+.hero h1{font-size:50px;letter-spacing:-.02em}.hero p{color:var(--mut);font-size:18px;max-width:34em;margin:18px 0 26px}.hero .btn{margin:0 10px 10px 0}
+.mock{background:var(--navy);border-radius:18px;padding:20px;color:#e6eef4;box-shadow:0 30px 60px rgba(18,38,58,.3)}
+.mock .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.mock .c{background:rgba(255,255,255,.07);border-radius:10px;padding:12px}
+.mock .c b{display:block;font:700 24px Georgia,serif}.mock .c span{font-size:12px;color:#9fb6c6}
+.mock i{display:block;height:9px;border-radius:5px;background:linear-gradient(90deg,#35b6c0,#e0b84a);margin:9px 0}
+section{padding:56px 0}section h2{font-size:34px;margin-bottom:8px}.sub{color:var(--mut);margin:0 0 30px;max-width:40em}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:22px;transition:transform .3s,box-shadow .3s}.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(18,38,58,.12)}
+.card h3{font-size:20px;margin-bottom:6px}.card p{margin:0;color:var(--mut);font-size:15px}
+.price{display:flex;flex-direction:column;gap:12px}.price b{font:700 40px Georgia,serif}.price b small{font:15px sans-serif;color:var(--mut)}
+.price ul{padding-left:18px;margin:0;color:var(--mut);font-size:15px}.price li{margin:5px 0}.price.pop{border:2px solid var(--gold)}
+.tag{font-size:12px;font-weight:700;color:var(--gold)}.soon{font-size:11px;background:rgba(201,154,46,.2);color:var(--gold);padding:1px 7px;border-radius:9px}
+details{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px 20px;margin-bottom:10px}summary{cursor:pointer;font-weight:600}details p{color:var(--mut);margin:10px 0 0}
+.cta{background:var(--navy);color:#e6eef4;border-radius:20px;padding:44px 28px;text-align:center}.cta h2{margin-bottom:10px}.cta p{color:#9fb6c6;margin:0 0 22px}
+footer{padding:30px 0 calc(30px + env(safe-area-inset-bottom,0px));color:var(--mut);font-size:14px;text-align:center}
+@media (max-width:800px){.hero{grid-template-columns:1fr}.hero h1{font-size:36px}nav div a.h{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style></head><body>
+<div class="wrap">
+<nav><b>EduNova</b><div><a class="h" href="#features">Features</a><a class="h" href="#pricing">Pricing</a><a class="btn" href="/app" style="margin-left:20px;padding:9px 18px">Live demo</a></div></nav>
+<div class="hero"><div>
+<h1>Run your whole campus from one screen.</h1>
+<p>Admissions, attendance, fees, results, library and payroll in a single dashboard. Built for schools, colleges and universities that are tired of registers and spreadsheets.</p>
+<a class="btn" href="/app">Try the live demo</a><a class="btn g" href="#pricing">See pricing</a>
+</div>
+<div class="mock"><div class="row"><div class="c"><b>1,240</b><span>Students</span></div><div class="c"><b>94%</b><span>Attendance today</span></div></div>
+<div class="c" style="background:rgba(255,255,255,.07);border-radius:10px;padding:14px"><span style="font-size:12px;color:#9fb6c6">Fees collected this month</span><i style="width:82%"></i><i style="width:64%"></i><i style="width:47%"></i></div></div></div>
+</div>
+<div class="wrap"><section id="features"><h2>Everything a campus needs</h2><p class="sub">One login for the office, the staff room and the principal. No more switching between five tools.</p>
+<div class="grid">
+<div class="card"><h3>Admissions</h3><p>Track applicants from enquiry to enrolment. Admitting a student creates the record and the first fee invoice.</p></div>
+<div class="card"><h3>Attendance</h3><p>Mark present, absent or late in seconds and see the daily percentage on the dashboard.</p></div>
+<div class="card"><h3>Fees</h3><p>Create invoices, mark payments, and see collected and outstanding amounts at a glance.</p></div>
+<div class="card"><h3>Results and report cards</h3><p>Enter marks once. Totals, grades, ranks and a full report card per student are automatic.</p></div>
+<div class="card"><h3>Library</h3><p>Catalogue books, issue them to students and track returns.</p></div>
+<div class="card"><h3>Payroll</h3><p>See which teachers have been paid this month and what is still pending.</p></div>
+<div class="card"><h3>Timetable and notices</h3><p>Plan weekly periods and publish announcements for students and staff.</p></div>
+<div class="card"><h3>School, college or university</h3><p>Switch the mode and the wording changes between classes, years and semesters.</p></div>
+</div></section>
+<section id="pricing"><h2>Simple monthly pricing</h2><p class="sub">Per campus, billed monthly. Cancel any time. Setup help is included.</p>
+<div class="grid">
+<div class="card price"><h3>Pro</h3><b>$29<small> / month</small></b><ul><li>Up to 300 students</li><li>Students, teachers, attendance</li><li>Fees and results</li><li>Timetable and notices</li></ul><a class="btn g" href="mailto:qasimgultas786@gmail.com?subject=EduNova%20Pro">Get Pro</a></div>
+<div class="card price pop"><span class="tag">MOST POPULAR</span><h3>Advance</h3><b>$59<small> / month</small></b><ul><li>Up to 1,000 students</li><li>Everything in Pro</li><li>Admissions, library, payroll</li><li>Report cards</li><li>Parent portal <span class="soon">soon</span></li></ul><a class="btn" href="mailto:qasimgultas786@gmail.com?subject=EduNova%20Advance">Get Advance</a></div>
+<div class="card price"><h3>Premium</h3><b>$119<small> / month</small></b><ul><li>Unlimited students</li><li>Everything in Advance</li><li>Your logo and colours</li><li>SMS and WhatsApp alerts <span class="soon">soon</span></li><li>Priority support</li></ul><a class="btn g" href="mailto:qasimgultas786@gmail.com?subject=EduNova%20Premium">Get Premium</a></div>
+</div></section>
+<section><h2>Questions</h2><p class="sub"></p>
+<details><summary>Can I try it before paying?</summary><p>Yes. Open the live demo and click through every module with sample data.</p></details>
+<details><summary>Will it work for a college or a university?</summary><p>Yes. Switch the mode in Settings and classes become years or semesters.</p></details>
+<details><summary>Can you set it up with my own students and fees?</summary><p>Yes. Send us your student list and fee structure and we load it for you.</p></details>
+</section>
+<section><div class="cta"><h2>See it with your own campus data</h2><p>Open the demo now, or email us for a custom walkthrough.</p><a class="btn" href="/app">Open live demo</a> <a class="btn g" style="color:#e6eef4!important;border-color:#3a566b" href="mailto:qasimgultas786@gmail.com?subject=EduNova%20demo">Book a walkthrough</a></div></section>
+</div>
+<footer>© 2026 EduNova. Campus management software.</footer>
+</body></html>
