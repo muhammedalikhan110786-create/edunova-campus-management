@@ -13,7 +13,7 @@ WHAT CHANGED
 
 DEPLOY
 Put the FILES inside this folder in the ROOT of the GitHub repo (not the folder itself):
-index.html, app.html, parent-portal.html, _redirects
+index.html, app.html, parent-portal.html, _redirects, logo.svg, premium.css, premium.js
 Wait for the newest Cloudflare Pages deployment to show Success, then test:
 /, /app, /app.html, /parent-portal, /parents
 
