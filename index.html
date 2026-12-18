@@ -19,7 +19,7 @@ section{padding:76px 0}.heading{text-align:center;max-width:680px;margin:0 auto 
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="#"><span>✦</span>EduNova<small>Campus management</small></a><nav class="links"><a href="#features">Platform</a><a href="#institutions">Institutions</a><a href="#contact">Contact</a><a class="btn primary" href="app.html">Open live demo ↗</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="#"><span>✦</span>EduNova<small>Campus management</small></a><nav class="links"><a href="#features">Platform</a><a href="#institutions">Institutions</a><a href="#setup">Add campus details</a><a href="parent-portal.html">Parents portal</a><a href="#contact">Contact</a><a class="btn primary" href="app.html">Open live demo ↗</a></nav></div></header>
 <main>
 <section class="hero"><div class="wrap hero-grid"><div><div class="pill">Pakistan-first education technology</div><h1>Run your campus.<br><em>Not the paperwork.</em></h1><p>Explore a modern campus management experience for schools, colleges, academies and universities. Bring student records, attendance, fees, exams and daily administration into one organised workspace.</p><div class="actions"><a class="btn primary" href="app.html">Explore interactive demo →</a><a class="btn ghost" href="mailto:qasimgultas786@gmail.com?subject=EduNova%20Campus%20Walkthrough">Request a walkthrough</a></div><div class="proof"><span>PKR-oriented workflows</span><span>Mobile-friendly interface</span><span>Configurable campus setup</span></div></div>
 <div class="dashboard" aria-label="Illustrative dashboard preview"><div class="dashbar"><span>● ● ●</span><span>EDUNOVA / CAMPUS OVERVIEW</span><span>•••</span></div><div class="dashbody"><aside class="side"><b>✦ EduNova</b><div class="sel">◈ Overview</div><div>♙ Students</div><div>▦ Attendance</div><div>₨ Fees</div><div>▤ Results</div><div>⚙ Settings</div></aside><div class="main"><h3>Campus overview</h3><small>Illustrative sample dashboard</small><div class="stats"><div class="stat"><b>1,248</b><span>Students</span></div><div class="stat"><b>86</b><span>Teachers</span></div><div class="stat"><b>94%</b><span>Attendance</span></div></div><div class="graph"><b>Campus activity</b><div class="bars"><i style="height:38%"></i><i style="height:60%"></i><i style="height:47%"></i><i style="height:82%"></i><i style="height:65%"></i><i style="height:95%"></i><i style="height:73%"></i></div></div></div></div></div>
@@ -31,18 +31,58 @@ section{padding:76px 0}.heading{text-align:center;max-width:680px;margin:0 auto 
 <article class="feature"><div class="ico">📝</div><h3>Exams and results</h3><p>Subject marks, grades, merit positions and report-card workflows.</p></article>
 <article class="feature"><div class="ico">👩‍🏫</div><h3>Staff management</h3><p>Teacher records, staff directory and payroll workflow demonstrations.</p></article>
 <article class="feature"><div class="ico">📚</div><h3>Campus operations</h3><p>Timetables, notices, library records and institutional settings.</p></article>
+<article class="feature"><div class="ico">👨‍👩‍👧</div><h3>Parents portal</h3><p>A parent-facing view for attendance, fee status, homework, results and school notices. Current page is a sample preview.</p><a class="btn primary" style="margin-top:14px" href="parent-portal.html">Preview parents portal →</a></article>
+<article class="feature"><div class="ico">💬</div><h3>WhatsApp support</h3><p>Open WhatsApp to contact the EduNova team or share your campus setup details. Automated alerts require WhatsApp Business API configuration.</p><a class="btn primary" style="margin-top:14px" href="https://wa.me/?text=Hello%20EduNova%2C%20I%20want%20to%20discuss%20campus%20management." target="_blank" rel="noopener">Open WhatsApp →</a></article>
 </div></div></section>
 <section class="audience" id="institutions"><div class="wrap"><div class="heading"><div class="eyebrow">Flexible by design</div><h2>For different kinds of institutions.</h2><p>Start with the academic structure that matches your organisation and tailor the implementation to your requirements.</p></div><div class="institutions"><div class="institution"><b>🏫</b>Schools</div><div class="institution"><b>🎒</b>Colleges</div><div class="institution"><b>🏛️</b>Universities</div><div class="institution"><b>📖</b>Academies</div><div class="institution"><b>🧰</b>Training institutes</div></div></div></section>
 <section><div class="wrap"><div class="heading"><div class="eyebrow">Simple next steps</div><h2>From first look to your campus plan.</h2><p>We begin with your real processes and recommend a practical scope around your institution.</p></div><div class="steps"><article class="step"><small>01 / EXPLORE</small><h3>Try the demo</h3><p>Open the sample workspace and explore the available modules using demonstration records.</p></article><article class="step"><small>02 / DISCOVER</small><h3>Discuss your needs</h3><p>Share your campus size, academic structure, fee rules and administration workflows.</p></article><article class="step"><small>03 / PROPOSE</small><h3>Get a tailored plan</h3><p>Receive a proposed scope, implementation approach and quote based on your requirements.</p></article></div></div></section>
+
+<section id="setup" class="audience">
+<div class="wrap">
+<div class="heading"><div class="eyebrow">Campus onboarding</div><h2>Add your institution’s original details</h2>
+<p>Enter your institution’s basic information to prepare a setup request. This demo does not upload or securely store student records.</p></div>
+<form id="campusForm" class="contact" style="max-width:760px;margin:auto;background:#fff;color:#12283c;border:1px solid var(--line)">
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
+<label>Institution name*<input required name="institution" placeholder="e.g. Bright Future School"></label>
+<label>Institution type*<select required name="type"><option value="">Select type</option><option>School</option><option>College</option><option>University</option><option>Academy</option><option>Training institute</option></select></label>
+<label>City*<input required name="city" placeholder="e.g. Karachi"></label>
+<label>Contact person*<input required name="contact" placeholder="Your name"></label>
+<label>Phone / WhatsApp*<input required name="phone" inputmode="tel" placeholder="+92 3XX XXXXXXX"></label>
+<label>Official email<input name="email" type="email" placeholder="name@school.edu.pk"></label>
+<label>Number of students<input name="students" type="number" min="0" placeholder="Approximate count"></label>
+<label>Number of campuses<input name="campuses" type="number" min="1" placeholder="e.g. 1"></label>
+</div>
+<label style="display:block;margin-top:14px">Modules required<textarea name="modules" rows="3" placeholder="Admissions, attendance, fees, exams, parents portal, WhatsApp alerts..."></textarea></label>
+<label style="display:block;margin-top:14px">Additional requirements<textarea name="notes" rows="3" placeholder="Describe your existing process or requirements"></textarea></label>
+<p style="font-size:12px;color:#66798a">Privacy note: Do not enter CNIC numbers, student medical details, passwords, or real student records here. The button prepares a message in WhatsApp; you review and send it yourself.</p>
+<button class="btn primary" type="submit">Prepare campus setup request on WhatsApp →</button><p id="formStatus" role="status" style="font-size:12px;color:#0b938e"></p>
+</form></div></section>
+<style>
+#campusForm label{font-size:13px;font-weight:750}
+#campusForm input,#campusForm select,#campusForm textarea{display:block;width:100%;margin-top:6px;border:1px solid #dce5ec;border-radius:9px;padding:11px;font:inherit;font-size:14px;background:#fff;color:#12283c}
+#campusForm input:focus,#campusForm select:focus,#campusForm textarea:focus{outline:2px solid #18a69e55;border-color:#18a69e}
+@media(max-width:560px){#campusForm>div{grid-template-columns:1fr!important}}
+</style>
+<script>
+document.getElementById('campusForm')?.addEventListener('submit',function(e){
+ e.preventDefault();const d=new FormData(this);
+ const fields=[['Institution','institution'],['Type','type'],['City','city'],['Contact person','contact'],['Phone / WhatsApp','phone'],['Official email','email'],['Approx. students','students'],['Campuses','campuses'],['Modules required','modules'],['Additional requirements','notes']];
+ const lines=['Hello EduNova, I would like to set up my institution:',''];
+ fields.forEach(([label,key])=>{const value=String(d.get(key)||'').trim();if(value)lines.push(label+': '+value)});
+ lines.push('','Please contact me to discuss setup and pricing.');
+ window.open('https://wa.me/?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
+ document.getElementById('formStatus').textContent='WhatsApp opened with your setup request. Review the message and send it to the EduNova contact.';
+});
+</script>
 <section class="local" id="contact"><div class="wrap local-grid"><div><div class="eyebrow" style="color:#6bd9ce">Made with local needs in mind</div><h2>A better organised campus starts with a better system.</h2><p>EduNova is being shaped around Pakistani education workflows, with configurable structures for different campus types.</p><div class="ticks"><div class="tick"><b>✓</b> PKR-oriented fee flows</div><div class="tick"><b>✓</b> School and college modes</div><div class="tick"><b>✓</b> Mobile-friendly layout</div><div class="tick"><b>✓</b> Expandable modules</div></div></div><div class="contact"><h3>Let’s map EduNova to your campus.</h3><p>Request a short walkthrough. We can discuss your current process, the modules you need and a realistic implementation plan.</p><a class="btn primary" href="mailto:qasimgultas786@gmail.com?subject=EduNova%20Campus%20Consultation">Email to arrange a walkthrough ↗</a><p style="font-size:11px;color:#9eb6c5;margin-top:15px">Custom scope and pricing are discussed after understanding your institution’s requirements.</p></div></div></section>
 <section><div class="wrap"><div class="heading"><div class="eyebrow">Frequently asked questions</div><h2>Before you explore</h2></div><div class="faq">
 <details><summary>Can I explore EduNova without signing up?</summary><p>Yes. Open the interactive demo to explore the sample campus workspace.</p></details>
 <details><summary>Can I enter my school's real student data in this demo?</summary><p>No. The current demo stores sample data in this browser only. It is for evaluation, not real student records. A production deployment needs secure authentication, a hosted database, institution-level data isolation, backups and tested permissions.</p></details>
 <details><summary>Does EduNova support schools, colleges and universities?</summary><p>The product direction includes different institution types. The exact academic structure and workflows should be confirmed during the requirements discussion.</p></details>
 <details><summary>What is the price?</summary><p>Pricing depends on student count, campuses, selected modules, data migration and support. Request a proposal for your institution.</p></details>
-<details><summary>Are parent and student portals, SMS and WhatsApp live?</summary><p>These are potential expansion modules and integrations. Their availability and delivery scope must be confirmed before they are offered as included production features.</p></details>
+<details><summary>Can parents use the portal today?</summary><p>The included parent-portal page is an illustrative preview using sample data only. Real parent accounts, child-specific records and secure access require a production backend and role-based authentication.</p></details><details><summary>Is WhatsApp automation enabled?</summary><p>WhatsApp buttons open WhatsApp with a prepared message. Automatic attendance, fee or result alerts require an approved WhatsApp Business Platform provider, templates, consent and server-side integration.</p></details>
 </div></div></section>
 <section class="final"><div class="wrap"><h2>See what a more organised campus could look like.</h2><p>Explore the sample workspace, then let’s discuss a solution that fits your institution’s actual needs.</p><div class="actions"><a class="btn" style="background:white;color:#09243a" href="app.html">Explore the demo →</a><a class="btn ghost" href="mailto:qasimgultas786@gmail.com?subject=EduNova%20Demo%20Request">Request a campus walkthrough</a></div></div></section>
 </main>
-<footer><div class="wrap"><div class="foot"><span>© 2026 EduNova · Education management, made clear.</span><span>Pakistan-first · Configurable campus workflows</span></div><div class="fine">Demo environment only. Sample figures and records are illustrative, not live institutional data. Production features and integrations depend on implementation scope.</div></div></footer>
+<footer><div class="wrap"><div class="foot"><span>© 2026 EduNova · Education management, made clear.</span><span>Pakistan-first · Configurable campus workflows</span></div><div class="fine">Demo environment only. Campus setup requests open WhatsApp for manual review and sending. Parent portal uses sample data. Do not enter real student records until secure production authentication and storage are implemented.</div></div></footer>
 </body></html>
