@@ -10,7 +10,7 @@ const cu=el=>{if(RM||el.dataset.cu)return;el.dataset.cu=1;const m=el.textContent
 const pg=$('#page');
 if(!pg&&!RM&&'IntersectionObserver' in window){
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('in');t.querySelectorAll('.card strong').forEach(cu);io.unobserve(t);setTimeout(()=>{t.classList.remove('rv','in');t.style.removeProperty('--d')},1500)}}),{threshold:.15});
- $$('.heading,.feature,.institution,.step,.faq details,.local-grid>*,.final .wrap,.card').forEach((e,i)=>{e.classList.add('rv');e.style.setProperty('--d',(i%4)*90+'ms');io.observe(e)});
+ $$('.heading,.feature,.institution,.step,.faq details,.local-grid>*,.final .wrap,.card,.tru,.bill,.pricenote').forEach((e,i)=>{e.classList.add('rv');e.style.setProperty('--d',(i%4)*90+'ms');io.observe(e)});
  setTimeout(()=>$$('.dashboard .stat b').forEach(cu),500);
 }
 D.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('.feature,.step,.institution,.card,.panel');if(t){const r=t.getBoundingClientRect();t.style.setProperty('--mx',e.clientX-r.left+'px');t.style.setProperty('--my',e.clientY-r.top+'px')}},{passive:true});
