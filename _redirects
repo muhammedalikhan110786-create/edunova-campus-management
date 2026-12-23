@@ -1,1 +1,4 @@
 /parents /parent-portal 301
+/login.html /login 301
+/signin /login 301
+/signup /login?mode=signup 302
