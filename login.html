@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#061a2b"><meta name="robots" content="noindex">
+<title>Sign in or create account | EduNova</title>
+<link rel="icon" href="/logo.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#061a2b;--teal:#14b8a6;--teal2:#0891b2;--ink:#12283c;--muted:#6b7d8c;--line:#dce5ec;--red:#c0392b;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}html,body{margin:0}body{font:15px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#eef3f7}
+h1,h2{font-family:'Bricolage Grotesque',Manrope,sans-serif;margin:0;letter-spacing:-.03em}
+.shell{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.brandp{position:relative;overflow:hidden;isolation:isolate;color:#fff;padding:40px 48px;background:linear-gradient(160deg,#04162a 0%,#08314a 55%,#0b5563 100%);display:flex;flex-direction:column;gap:30px;justify-content:space-between}
+.logo{font:800 24px 'Bricolage Grotesque',sans-serif;color:#fff;text-decoration:none}.logo span{color:#5eead4}
+.orb{position:absolute;z-index:-1;border-radius:50%;animation:drift 14s ease-in-out infinite alternate}.o1{width:380px;height:380px;right:-120px;top:-80px;background:radial-gradient(circle,rgba(252,211,77,.38),transparent 65%)}.o2{width:420px;height:420px;left:-140px;bottom:-160px;background:radial-gradient(circle,rgba(34,211,238,.4),transparent 65%);animation-duration:18s}
+@keyframes drift{to{transform:translate(40px,30px) scale(1.12)}}
+.copy h1{font-size:clamp(32px,4vw,46px);line-height:1.08}.copy h1 em{font-style:normal;background:linear-gradient(90deg,#5eead4,#fcd34d);-webkit-background-clip:text;background-clip:text;color:transparent}.copy>p{color:#bcd3e0;max-width:34em;margin:14px 0 26px}
+.perks{list-style:none;margin:0;padding:0;display:grid;gap:14px}.perks li{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(8px);opacity:0;animation:up .7s var(--ease) forwards}.perks li:nth-child(2){animation-delay:.12s}.perks li:nth-child(3){animation-delay:.24s}
+.perks i{font-style:normal;width:40px;height:40px;border-radius:12px;background:rgba(94,234,212,.16);display:grid;place-items:center;font-size:19px;flex:none}.perks b{display:block;font-size:14px}.perks small{color:#a9c3d2;font-size:12.5px}
+.legal{color:#8fb0c2;font-size:12px}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.formp{display:grid;place-items:center;padding:32px 22px calc(32px + env(safe-area-inset-bottom,0px))}
+.card{width:min(460px,100%);background:#fff;border-radius:26px;padding:34px 32px;box-shadow:0 40px 80px -40px rgba(6,40,60,.45),0 2px 6px rgba(6,40,60,.05);animation:up .6s var(--ease)}
+.card h2{font-size:28px}.sub{color:var(--muted);margin:6px 0 22px}
+.tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#eaf1f5;border-radius:14px;padding:4px;margin-bottom:24px}.tab{position:relative;z-index:1;border:0;background:none;padding:11px;font:800 14px Manrope,sans-serif;color:#5d7283;cursor:pointer;border-radius:11px;transition:color .3s}.tab[aria-selected=true]{color:var(--ink)}
+.ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:#fff;border-radius:11px;box-shadow:0 6px 14px -6px rgba(8,40,60,.35);transition:transform .4s var(--ease)}.tabs[data-mode=signup] .ind{transform:translateX(100%)}
+.pane{animation:pane .45s var(--ease)}@keyframes pane{from{opacity:0;transform:translateY(10px)}}
+.field{margin-bottom:15px}.field label{display:block;font-size:12.5px;font-weight:800;margin-bottom:6px}
+.inp{position:relative}.inp input{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:13px;font:inherit;color:var(--ink);background:#fbfdfe;transition:border-color .2s,box-shadow .2s,background .2s}.inp input:hover{border-color:#bcd0dc}.inp input:focus{outline:0;border-color:var(--teal);background:#fff;box-shadow:0 0 0 4px rgba(20,184,166,.18)}.inp input[aria-invalid=true]{border-color:var(--red);box-shadow:0 0 0 4px rgba(192,57,43,.12)}
+.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;color:#6b7d8c;font:800 11px Manrope;padding:8px 10px;cursor:pointer;border-radius:9px}.eye:hover{background:#eef3f6}.inp.pw input{padding-right:62px}
+.meter{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:9px}.meter i{height:5px;border-radius:5px;background:#e3ebf0;transition:background .3s}.meter[data-s="1"] i:nth-child(-n+1){background:#e74c3c}.meter[data-s="2"] i:nth-child(-n+2){background:#f39c12}.meter[data-s="3"] i:nth-child(-n+3){background:#2ecc71}.meter[data-s="4"] i{background:#16a085}
+.mlabel{font-size:11.5px;color:var(--muted);margin-top:5px;min-height:17px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.role{position:relative}.role input{position:absolute;opacity:0;inset:0;cursor:pointer}.role label{display:block;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;transition:all .25s var(--ease);margin:0}.role b{display:block;font-size:13.5px}.role small{color:var(--muted);font-size:11.5px;font-weight:600}.role label::after{content:"✓";position:absolute;right:10px;top:10px;width:20px;height:20px;border-radius:50%;background:var(--teal);color:#fff;font-size:11px;display:grid;place-items:center;transform:scale(0);transition:transform .3s var(--ease)}
+.role input:checked+label{border-color:var(--teal);background:#effbf9;box-shadow:0 10px 22px -14px rgba(20,184,166,.9)}.role input:checked+label::after{transform:scale(1)}.role input:focus-visible+label{outline:2px solid var(--teal);outline-offset:2px}
+.err{background:#fdecea;color:#a5281b;border-radius:12px;padding:11px 13px;font-size:13px;font-weight:700;margin:2px 0 14px;animation:shake .4s}@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.btn{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:14px 18px;font:800 15px Manrope,sans-serif;color:#fff;text-decoration:none;background:linear-gradient(135deg,var(--teal),var(--teal2));cursor:pointer;box-shadow:0 16px 28px -14px rgba(8,145,178,.9);transition:transform .2s var(--ease),filter .2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}.btn:active{transform:scale(.98)}.btn:disabled{opacity:.75;cursor:wait;transform:none}
+.btn.load::after{content:"";width:17px;height:17px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.btn.ghost{background:#eef4f7;color:var(--ink);box-shadow:none}.btn.danger{background:linear-gradient(135deg,#e74c3c,#c0392b);box-shadow:0 16px 28px -14px rgba(192,57,43,.9)}
+.row{display:flex;justify-content:space-between;align-items:center;margin:-4px 0 16px;font-size:13px}.lnk{color:#0b8a82;font:800 13px Manrope;text-decoration:none;background:none;border:0;padding:0;cursor:pointer}.lnk:hover{text-decoration:underline}
+.fine{font-size:11.5px;color:var(--muted);margin:14px 0 0}.help{background:#fff8e6;border:1px solid #f1dfb8;color:#6f5217;border-radius:12px;padding:11px 13px;font-size:12.5px;margin:0 0 14px}
+.demo{display:block;text-align:center;margin-top:18px;padding-top:16px;border-top:1px solid #edf1f4;font-size:13px;color:var(--muted)}.demo a{color:#0b8a82;font-weight:800;text-decoration:none}
+.acct{text-align:center}.avl{width:76px;height:76px;margin:0 auto 14px;border-radius:24px;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;display:grid;place-items:center;font:800 28px 'Bricolage Grotesque';box-shadow:0 20px 34px -16px rgba(8,145,178,.9)}.badge{display:inline-block;margin:6px 0 20px;padding:4px 12px;border-radius:20px;background:#e0f5f2;color:#0b7a6f;font-size:12px;font-weight:800}.acct .btn{margin-bottom:10px}
+details{margin-top:14px;text-align:left;border-top:1px solid #edf1f4;padding-top:14px}summary{cursor:pointer;color:#a5281b;font-weight:800;font-size:13px}
+.done{text-align:center;padding:30px 0}.ck{width:74px;height:74px;border-radius:50%;margin:0 auto 18px;background:linear-gradient(135deg,var(--teal),var(--teal2));display:grid;place-items:center;animation:pop .6s var(--ease)}.ck svg{width:36px;stroke:#fff;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .5s .3s forwards}@keyframes draw{to{stroke-dashoffset:0}}@keyframes pop{from{transform:scale(.4);opacity:0}}
+[hidden]{display:none!important}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.brandp{padding:26px 22px;gap:14px}.perks,.legal{display:none}.copy>p{margin-bottom:0}.copy h1{font-size:30px}.card{padding:26px 20px;margin-top:-8px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head><body>
+<div class="shell">
+<aside class="brandp"><a class="logo" href="/"><span>✦</span> EduNova</a>
+<div class="copy"><h1>Your campus, <em>one calm dashboard.</em></h1><p>Sign in to continue to your workspace, or create an account in under a minute.</p>
+<ul class="perks"><li><i>🔐</i><div><b>Encrypted passwords</b><small>Stored with salted PBKDF2 hashing, never in plain text.</small></div></li><li><i>🗑️</i><div><b>Delete any time</b><small>Remove your account and its data yourself, in one step.</small></div></li><li><i>⚡</i><div><b>No account needed to explore</b><small>The live demo stays open for everyone.</small></div></li></ul></div>
+<div class="legal">© 2026 EduNova · Campus management software</div><div class="orb o1"></div><div class="orb o2"></div></aside>
+<main class="formp"><div class="card" id="card">
+
+<section id="auth" hidden>
+<h2 id="ttl">Welcome back</h2><p class="sub" id="sub">Sign in to your EduNova account.</p>
+<div class="tabs" id="tabs" data-mode="login" role="tablist"><span class="ind"></span><button class="tab" role="tab" data-mode="login" aria-selected="true" type="button">Sign in</button><button class="tab" role="tab" data-mode="signup" aria-selected="false" type="button">Create account</button></div>
+
+<form class="pane" id="pane-login" novalidate>
+<div class="field"><label for="le">Email</label><div class="inp"><input id="le" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="254"></div></div>
+<div class="field"><label for="lp">Password</label><div class="inp pw"><input id="lp" name="password" type="password" autocomplete="current-password" placeholder="Your password" maxlength="128"><button class="eye" type="button" data-eye>Show</button></div></div>
+<div class="row"><span></span><button class="lnk" type="button" id="forgot">Forgot password?</button></div>
+<div class="help" id="forgot-box" hidden>Email password reset is not set up yet. <a class="lnk" id="wa" target="_blank" rel="noopener" href="#">Message us on WhatsApp</a> and we will help you regain access.</div>
+<div class="err" role="alert" hidden></div>
+<button class="btn" type="submit">Sign in</button>
+</form>
+
+<form class="pane" id="pane-signup" novalidate hidden>
+<div class="field"><label>I am a</label><div class="roles">
+<div class="role"><input type="radio" name="role" id="r1" value="parent" checked><label for="r1"><b>Parent</b><small>View my child’s progress</small></label></div>
+<div class="role"><input type="radio" name="role" id="r2" value="admin"><label for="r2"><b>School admin</b><small>Manage a campus</small></label></div></div></div>
+<div class="field"><label for="sn">Full name</label><div class="inp"><input id="sn" name="name" autocomplete="name" placeholder="Your full name" maxlength="60"></div></div>
+<div class="field"><label for="se">Email</label><div class="inp"><input id="se" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="254"></div></div>
+<div class="field"><label for="sp">Password</label><div class="inp pw"><input id="sp" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" maxlength="128"><button class="eye" type="button" data-eye>Show</button></div><div class="meter" id="meter" data-s="0"><i></i><i></i><i></i><i></i></div><div class="mlabel" id="mlabel"></div></div>
+<div class="err" role="alert" hidden></div>
+<button class="btn" type="submit">Create my account</button>
+<p class="fine">We store your name, email and an encrypted password to run your account. You can delete your account at any time. The workspaces use fictional sample data, so please do not enter real student information.</p>
+</form>
+<span class="demo">Just looking? <a href="/app">Open the live demo</a> without an account.</span>
+</section>
+
+<section id="acct" class="acct" hidden>
+<div class="avl" id="av">A</div><h2 id="an">Hello</h2><div class="sub" id="ae" style="margin:4px 0 0"></div><span class="badge" id="ar"></span>
+<a class="btn" id="go" href="/app">Continue to my workspace</a><button class="btn ghost" id="out" type="button">Sign out</button>
+<details><summary>Delete my account</summary><form id="pane-del" novalidate style="margin-top:12px"><p class="fine" style="margin:0 0 10px">This permanently deletes your account and signs you out everywhere. Enter your password to confirm.</p><div class="field"><div class="inp pw"><input name="password" type="password" autocomplete="current-password" placeholder="Your password" maxlength="128"><button class="eye" type="button" data-eye>Show</button></div></div><div class="err" role="alert" hidden></div><button class="btn danger" type="submit">Delete permanently</button></form></details>
+</section>
+
+<section id="done" class="done" hidden><div class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2 id="dn">Welcome</h2><p class="sub" id="dm">Taking you to your workspace…</p></section>
+</div></main></div>
+<script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const qs=new URLSearchParams(location.search);
+const nextUrl=(()=>{const n=qs.get('next');return n&&/^\/(?![\/\\])/.test(n)?n:null})();
+const dest=u=>nextUrl||(u.role==='admin'?'/app':'/parent-portal');
+$('#wa').href='https://wa.me/923194664703?text='+encodeURIComponent('Hello EduNova, I need help regaining access to my account.');
+async function api(path,data,method){const r=await fetch(path,{method:method||'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:JSON.stringify(data||{})});let j={};try{j=await r.json()}catch(e){}return{ok:r.ok,data:j}}
+function show(id){['auth','acct','done'].forEach(s=>$('#'+s).hidden=s!==id)}
+function setMode(m,push){$('#tabs').dataset.mode=m;$$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.mode===m));$('#pane-login').hidden=m!=='login';$('#pane-signup').hidden=m!=='signup';$('#ttl').textContent=m==='login'?'Welcome back':'Create your account';$('#sub').textContent=m==='login'?'Sign in to your EduNova account.':'Free to join. Takes under a minute.';if(push){const p=new URLSearchParams();if(m==='signup')p.set('mode','signup');if(nextUrl)p.set('next',nextUrl);history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:''))}}
+function err(form,msg,field){const e=form.querySelector('.err');e.textContent=msg||'';e.hidden=!msg;form.querySelectorAll('input').forEach(i=>i.removeAttribute('aria-invalid'));if(msg&&field){const i=form.querySelector('[name="'+field+'"]');if(i){i.setAttribute('aria-invalid','true');try{i.focus()}catch(x){}}}}
+function busy(form,on){const b=form.querySelector('button[type=submit]');b.disabled=on;b.classList.toggle('load',on)}
+const ini=n=>String(n||'?').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+function success(u){$('#dn').textContent='Welcome, '+u.name.split(' ')[0]+'!';show('done');setTimeout(()=>{location.href=dest(u)},1100)}
+function account(u){$('#av').textContent=ini(u.name);$('#an').textContent=u.name;$('#ae').textContent=u.email;$('#ar').textContent=u.role==='admin'?'School admin':'Parent';const g=$('#go');g.href=dest(u);g.textContent=u.role==='admin'?'Continue to my workspace':'Continue to parents portal';show('acct')}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>setMode(t.dataset.mode,true)));
+$$('[data-eye]').forEach(b=>b.addEventListener('click',()=>{const i=b.parentNode.querySelector('input');const s=i.type==='password';i.type=s?'text':'password';b.textContent=s?'Hide':'Show'}));
+$('#forgot').addEventListener('click',()=>{$('#forgot-box').hidden=false});
+function score(p){if(p.length<8)return p.length?0:-1;let s=1;if(p.length>=12)s++;if(/[a-z]/.test(p)&&/[A-Z]/.test(p))s++;if(/\d/.test(p)&&/[^A-Za-z0-9]/.test(p))s++;return Math.min(4,s)}
+$('#sp').addEventListener('input',e=>{const s=score(e.target.value);$('#meter').dataset.s=Math.max(s,0);$('#mlabel').textContent=s<0?'':['Too short (8+ characters)','Weak','Fair','Good','Strong'][s]});
+const val=(f,n)=>f.elements[n].value;
+$('#pane-login').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,email=val(f,'email').trim(),password=val(f,'password');if(!email)return err(f,'Enter your email address.','email');if(!password)return err(f,'Enter your password.','password');err(f,'');busy(f,true);try{const r=await api('/api/login',{email,password});if(r.ok)success(r.data.user);else err(f,r.data.error||'Something went wrong. Please try again.',r.data.field)}catch(x){err(f,'Network problem. Check your connection and try again.')}busy(f,false)});
+$('#pane-signup').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,name=val(f,'name').trim(),email=val(f,'email').trim(),password=val(f,'password'),role=val(f,'role');if(name.length<2)return err(f,'Please enter your full name.','name');if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return err(f,'Please enter a valid email address.','email');if(password.length<8)return err(f,'Password must be at least 8 characters.','password');err(f,'');busy(f,true);try{const r=await api('/api/signup',{name,email,password,role});if(r.ok)success(r.data.user);else err(f,r.data.error||'Something went wrong. Please try again.',r.data.field)}catch(x){err(f,'Network problem. Check your connection and try again.')}busy(f,false)});
+$('#out').addEventListener('click',async()=>{try{await api('/api/logout',{})}catch(x){}location.href='/login'});
+$('#pane-del').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,password=val(f,'password');if(!password)return err(f,'Enter your password to confirm.','password');err(f,'');busy(f,true);try{const r=await api('/api/account',{password},'DELETE');if(r.ok){location.href='/login?deleted=1'}else err(f,r.data.error||'Could not delete the account.',r.data.field)}catch(x){err(f,'Network problem. Please try again.')}busy(f,false)});
+setMode(qs.get('mode')==='signup'?'signup':'login',false);
+if(qs.get('deleted')){$('#sub').textContent='Your account has been deleted.'}
+fetch('/api/me',{credentials:'same-origin',cache:'no-store'}).then(r=>r.ok?r.json():{user:null}).then(d=>{d&&d.user?account(d.user):show('auth')}).catch(()=>show('auth'));
+})();
+</script></body></html>
