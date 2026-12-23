@@ -120,4 +120,5 @@ document.getElementById('campusForm')?.addEventListener('submit',function(e){
 <script>
 (function(){var b=document.querySelectorAll('.bill button');b.forEach(function(x){x.addEventListener('click',function(){var y=x.dataset.bill==='y';b.forEach(function(o){var on=o===x;o.classList.toggle('on',on);o.setAttribute('aria-pressed',on?'true':'false')});document.querySelectorAll('.amt b,.per').forEach(function(e){e.textContent=y?e.dataset.y:e.dataset.m;if(e.animate)e.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})})})})})();
 </script>
+<script defer src="/auth.js"></script>
 </body></html>
