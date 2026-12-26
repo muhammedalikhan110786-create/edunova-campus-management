@@ -15,6 +15,7 @@ export async function onRequestDelete({ request, env }) {
   const row = await db.prepare('SELECT pw_hash,salt,iters FROM users WHERE id=?').bind(u.id).first();
   if (!row || !(await verifyPassword(pw, row))) { await addAttempt(db, key); return json({ error: 'Incorrect password.', field: 'password' }, 401); }
   await db.prepare('DELETE FROM sessions WHERE user_id=?').bind(u.id).run();
+  await db.prepare('DELETE FROM workspaces WHERE user_id=?').bind(u.id).run();
   await db.prepare('DELETE FROM users WHERE id=?').bind(u.id).run();
   return json({ ok: true }, 200, { 'set-cookie': cookie('', 0) });
 }
